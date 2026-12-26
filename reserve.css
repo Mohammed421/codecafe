@@ -1,0 +1,278 @@
+/* Code Cafe - Final Project: CSS for reserve.html only */
+
+/* 1. General Styles */
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #233a32;
+  background-color: #f7f6ef;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3 {
+  color: #17493b;
+}
+
+a {
+  color: #14624d;
+}
+
+a:hover {
+  color: #9a5b26;
+}
+
+/* 2. Header and Navigation */
+header {
+  background-color: #143d32;
+  padding: 15px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header img {
+  width: 150px;
+  height: auto;
+  display: block;
+}
+
+nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+nav li {
+  margin: 5px;
+}
+
+nav a {
+  display: block;
+  color: white;
+  background-color: #245b49;
+  padding: 10px 15px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a.current {
+  color: #143d32;
+  background-color: #e5b96d;
+}
+
+/* 3. Main Content (the footer stays at the bottom on short pages) */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 25px 20px 40px;
+}
+
+/* Footer */
+footer {
+  background-color: #143d32;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+footer p {
+  margin: 5px 0;
+}
+
+/* 4. Page Introduction */
+main h1 {
+  margin-bottom: 5px;
+}
+
+.intro {
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+/* 5. Layout: form on the left, summary on the right */
+.reserve-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+/* 6. Form */
+fieldset {
+  margin: 0 0 20px;
+  padding: 20px;
+  background-color: white;
+  border: 1px solid #d5e2d6;
+  border-radius: 10px;
+}
+
+legend {
+  padding: 0 8px;
+  font-weight: bold;
+  color: #17493b;
+}
+
+label,
+.label-text {
+  display: block;
+  margin: 12px 0 5px;
+  font-weight: bold;
+  color: #17493b;
+}
+
+fieldset > label:first-of-type {
+  margin-top: 0;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+select {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  font-family: inherit;
+  background-color: white;
+  border: 1px solid #bfcfc3;
+  border-radius: 5px;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #e5b96d;
+  border-color: #be8b47;
+}
+
+.radio-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.radio-row label {
+  display: inline;
+  margin: 0 15px 0 0;
+  font-weight: normal;
+  color: #233a32;
+}
+
+.error {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  color: #7f1d1d;
+  background-color: #fde8e4;
+  border: 1px solid #e3a99d;
+  border-radius: 5px;
+}
+
+/* 7. Buttons */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+input[type="submit"],
+input[type="reset"] {
+  padding: 11px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+input[type="submit"] {
+  color: white;
+  background-color: #245b49;
+}
+
+input[type="submit"]:hover {
+  color: #143d32;
+  background-color: #e5b96d;
+}
+
+input[type="reset"] {
+  color: #17493b;
+  background-color: #e6efe7;
+  border: 1px solid #bfcfc3;
+}
+
+input[type="reset"]:hover {
+  background-color: #d5e2d6;
+}
+
+/* 8. Reservation Summary */
+#summary {
+  padding: 20px;
+  background-color: #e7efe8;
+  border-left: 5px solid #be8b47;
+  border-radius: 8px;
+}
+
+#summary h2 {
+  margin-top: 0;
+  font-size: 22px;
+}
+
+#summary dt {
+  font-weight: bold;
+  color: #17493b;
+}
+
+#summary dd {
+  margin: 0 0 12px;
+}
+
+.demo-note {
+  margin-bottom: 0;
+  font-style: italic;
+  color: #555555;
+}
+
+/* 9. Responsive Design: the summary moves below the form on small screens */
+@media screen and (max-width: 800px) {
+  .reserve-layout {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav ul {
+    justify-content: center;
+  }
+
+  main {
+    padding: 15px 12px 30px;
+  }
+
+  fieldset {
+    padding: 15px;
+  }
+
+  input[type="submit"],
+  input[type="reset"] {
+    width: 100%;
+  }
+}
